@@ -1,0 +1,119 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { LOCALES, outraLingua, rota, HTML_LANG, type Locale } from '../../../config';
+import { categorias, textos } from '../../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import { capitularDe } from '../../../lib/capitular';
+import { dataPorExtenso, enderecoDe, foliosDe, romano, traducaoDe, type Folio } from '../../../lib/folios';
+
+export async function getStaticPaths() {
+  const paginas = [];
+  for (const lang of LOCALES) {
+    const lista = await foliosDe(lang);
+    for (const [i, folio] of lista.entries()) {
+      paginas.push({
+        params: { lang, endereco: enderecoDe(folio) },
+        props: { folio, anterior: lista[i - 1] ?? null, proximo: lista[i + 1] ?? null },
+      });
+    }
+  }
+  return paginas;
+}
+
+interface Props {
+  folio: Folio;
+  anterior: Folio | null;
+  proximo: Folio | null;
+}
+
+const lang = Astro.params.lang as Locale;
+const { folio, anterior, proximo } = Astro.props;
+const t = textos(lang);
+const outra = outraLingua(lang);
+
+const { Content, headings, remarkPluginFrontmatter } = await render(folio);
+const capitular = await capitularDe(folio.data.capitular, remarkPluginFrontmatter.capitularLetra, folio.id);
+const indice = headings.filter((titulo) => titulo.depth === 2);
+
+const ilustracoes = import.meta.glob<{ default: ImageMetadata }>('/src/assets/folios/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+const ilustracao = folio.data.ilustracao
+  ? Object.entries(ilustracoes).find(([caminho]) => caminho.replace(/^.*\/|\.[^.]+$/g, '') === folio.data.ilustracao)?.[1].default
+  : undefined;
+if (folio.data.ilustracao && !ilustracao) {
+  throw new Error(`Ilustração "${folio.data.ilustracao}" não encontrada em src/assets/folios (fólio ${folio.id}).`);
+}
+
+const traducao = await traducaoDe(folio, outra);
+const aqui = rota(lang, `folios/${enderecoDe(folio)}`);
+const alternativas: Partial<Record<Locale, string>> = { [lang]: aqui };
+if (traducao) alternativas[outra] = rota(outra, `folios/${enderecoDe(traducao)}`);
+
+const rotulo = (f: Folio) => `${t.folio} ${romano(f.data.folio)}: ${f.data.titulo}`;
+---
+
+<Base lang={lang} titulo={folio.data.titulo} descricao={folio.data.resumo} alternativas={alternativas} secao="folios" tipo="article">
+  <div class="miolo folio">
+    <article>
+      <p class="rotulo">
+        {t.folio} {romano(folio.data.folio)} · {categorias[lang][folio.data.categoria]} ·
+        <time datetime={folio.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(folio.data.data, lang)}</time>
+      </p>
+      <h1>{folio.data.titulo}</h1>
+      <p class="resumo">{folio.data.resumo}</p>
+
+      {
+        ilustracao && (
+          <div class="ilustracao">
+            <Image src={ilustracao} alt={folio.data.ilustracaoAlt ?? ''} width={720} densities={[1, 2]} />
+          </div>
+        )
+      }
+
+      <div class:list={['conteudo', { 'com-imagem': capitular }]} style={capitular ? `--capitular: url("${capitular}")` : undefined}>
+        <Content />
+      </div>
+
+      {
+        (anterior || proximo) && (
+          <nav class="outros-folios" aria-label={t.outrosFolios}>
+            {anterior ? <a class="ligacao" href={rota(lang, `folios/${enderecoDe(anterior)}`)}>{rotulo(anterior)}</a> : <span />}
+            {proximo && <a class="ligacao" href={rota(lang, `folios/${enderecoDe(proximo)}`)}>{rotulo(proximo)}</a>}
+          </nav>
+        )
+      }
+    </article>
+
+    <aside>
+      {
+        indice.length > 0 && (
+          <div class="bloco indice">
+            <p class="rotulo">{t.nesteFolio}</p>
+            <ul>
+              {indice.map((titulo) => <li><a href={`#${titulo.slug}`}>{titulo.text}</a></li>)}
+            </ul>
+          </div>
+        )
+      }
+      {
+        folio.data.fontes.length > 0 && (
+          <div class="bloco fontes">
+            <p class="rotulo">{t.fontesDoFolio}</p>
+            <ul>
+              {folio.data.fontes.map((fonte) => <li>{fonte}</li>)}
+            </ul>
+          </div>
+        )
+      }
+      {
+        traducao && (
+          <div class="outra-lingua escuro" lang={HTML_LANG[outra]}>
+            <p class="chamada">{t.lerNaOutraLingua}</p>
+            <a class="ligacao" href={alternativas[outra]} hreflang={HTML_LANG[outra]}>{traducao.data.titulo}</a>
+          </div>
+        )
+      }
+    </aside>
+  </div>
+</Base>

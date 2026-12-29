@@ -1,0 +1,26 @@
+{
+  "name": "dasfechtbuch",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "novo": "node scripts/novo.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@fontsource-variable/eb-garamond": "^6.0.1",
+    "@fontsource-variable/grenze-gotisch": "^6.0.1",
+    "@fontsource/jacquard-24": "^6.0.0",
+    "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

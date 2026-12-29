@@ -1,0 +1,68 @@
+---
+import '@fontsource/jacquard-24';
+import '@fontsource-variable/grenze-gotisch';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '../styles/global.css';
+
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { HTML_LANG, LOCALES, NOME_DO_SITE, enderecoOficial, type Locale } from '../config';
+import { textos } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  /** Título da página. Sem ele, usa só o nome do site. */
+  titulo?: string;
+  descricao?: string;
+  /** Caminho desta página em cada língua em que ela existe. */
+  alternativas: Partial<Record<Locale, string>>;
+  secao?: 'inicio' | 'folios';
+  tipo?: 'website' | 'article';
+}
+
+const { lang, titulo, descricao, alternativas, secao, tipo = 'website' } = Astro.props;
+const t = textos(lang);
+const tituloCompleto = titulo ? `${titulo} · ${NOME_DO_SITE}` : NOME_DO_SITE;
+const resumo = descricao ?? t.descricao;
+
+// Cada língua tem o seu domínio oficial, mesmo que os dois sirvam as duas.
+const canonico = enderecoOficial(lang, Astro.url.pathname);
+const versoes = LOCALES.filter((l) => alternativas[l]).map((l) => ({
+  hreflang: HTML_LANG[l],
+  href: enderecoOficial(l, alternativas[l]!),
+}));
+const padrao = alternativas.en ? enderecoOficial('en', alternativas.en) : undefined;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={resumo} />
+    <link rel="canonical" href={canonico} />
+    {versoes.map((v) => <link rel="alternate" hreflang={v.hreflang} href={v.href} />)}
+    {padrao && <link rel="alternate" hreflang="x-default" href={padrao} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1f1710" />
+    <meta property="og:site_name" content={NOME_DO_SITE} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo ?? NOME_DO_SITE} />
+    <meta property="og:description" content={resumo} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={enderecoOficial(lang, '/og.png')} />
+    <meta property="og:locale" content={lang === 'pt-br' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t.pularParaConteudo}</a>
+    <Cabecalho lang={lang} alternativas={alternativas} secao={secao} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape lang={lang} alternativas={alternativas} />
+  </body>
+</html>

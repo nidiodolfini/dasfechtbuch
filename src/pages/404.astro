@@ -1,0 +1,41 @@
+---
+// Uma página de erro só, servida pela Cloudflare em qualquer endereço que não exista.
+import '@fontsource/jacquard-24';
+import '@fontsource-variable/grenze-gotisch';
+import '@fontsource-variable/eb-garamond';
+import '../styles/global.css';
+import Letreiro from '../components/Letreiro.astro';
+import { textos } from '../i18n/ui';
+
+const pt = textos('pt-br');
+const en = textos('en');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 · Das Fechtbuch</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#1f1710" />
+  </head>
+  <body class="escuro">
+    <main class="centro">
+      <Letreiro como="div" />
+      <div lang="pt-BR">
+        <h1>{pt.naoEncontradaTitulo}</h1>
+        <p>{pt.naoEncontradaTexto}</p>
+      </div>
+      <div>
+        <p style="font-size: 1.5rem">{en.naoEncontradaTitulo}</p>
+        <p>{en.naoEncontradaTexto}</p>
+      </div>
+      <div class="escolha">
+        <a class="botao" href="/pt-br/" lang="pt-BR" hreflang="pt-BR">{pt.voltarAoInicio}</a>
+        <a class="botao" href="/en/" hreflang="en">{en.voltarAoInicio}</a>
+      </div>
+    </main>
+  </body>
+</html>

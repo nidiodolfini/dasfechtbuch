@@ -1,0 +1,10 @@
+---
+// O letreiro E: "dasfechtbuch" em Jacquard 24, com "fecht" em laranja.
+// Leitores de tela ouvem "Das Fechtbuch".
+interface Props {
+  como?: 'span' | 'h1' | 'div';
+}
+const { como: Marca = 'span' } = Astro.props;
+---
+
+<Marca class="letreiro"><span class="so-leitor">Das Fechtbuch</span><span aria-hidden="true">das<em>fecht</em>buch</span></Marca>

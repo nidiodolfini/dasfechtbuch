@@ -1,0 +1,136 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import brasao from '../../assets/brasao.png';
+import CartaoFolio from '../../components/CartaoFolio.astro';
+import Letreiro from '../../components/Letreiro.astro';
+import { LOCALES, REDES, rota, type Locale } from '../../config';
+import { glossario } from '../../data/glossario';
+import { textos } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+import { enderecoDe, foliosDe } from '../../lib/folios';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = textos(lang);
+const todos = await foliosDe(lang);
+const ultimos = [...todos].reverse().slice(0, 3);
+const primeiro = todos[0];
+
+// Coloque a iluminura do Mestre em src/assets/mestre.png (ou .jpg/.webp) e ela aparece aqui.
+const retratos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/mestre.{png,jpg,jpeg,webp,avif}', { eager: true });
+const retrato = Object.values(retratos)[0]?.default;
+
+const alternativas = { 'pt-br': rota('pt-br'), en: rota('en') };
+---
+
+<Base lang={lang} alternativas={alternativas} secao="inicio">
+  <section class="topo escuro">
+    <div class="miolo">
+      <div class="texto">
+        <p class="rotulo">{t.chamada}</p>
+        <Letreiro como="h1" />
+        <p class="abre">{t.descricao}</p>
+        <div class="acoes">
+          {
+            primeiro && (
+              <a class="botao" href={rota(lang, `folios/${enderecoDe(primeiro)}`)}>
+                {t.lerPrimeiro}
+              </a>
+            )
+          }
+          <a class="ligacao" href="#mestre">{t.conhecaMestre}</a>
+        </div>
+      </div>
+      <div class="brasao">
+        <Image src={brasao} alt={t.altBrasao} width={420} height={420} densities={[1, 2]} loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="folios">
+    <div class="miolo">
+      <div class="cabeca-secao">
+        <h2 class="titulo-secao">{t.ultimosFolios}</h2>
+        <a class="ligacao" href={rota(lang, 'folios')}>{t.verTodos}</a>
+      </div>
+      {
+        ultimos.length > 0 ? (
+          <div class="grade-folios">
+            {ultimos.map((folio) => <CartaoFolio folio={folio} lang={lang} />)}
+          </div>
+        ) : (
+          <p>{t.semFolios}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="secao" id="livro">
+    <div class="miolo">
+      <h2 class="titulo-secao">{t.oQueHa}</h2>
+      <div class="grade-quatro">
+        {
+          t.trilhas.map((trilha) => (
+            <div class="trilha">
+              <h3>{trilha.nome}</h3>
+              <p>{trilha.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao escuro" id="glossario">
+    <div class="miolo">
+      <div>
+        <p class="rotulo">{t.glossario}</p>
+        <h2 class="titulo-secao">{t.glossarioTitulo}</h2>
+      </div>
+      <dl class="grade-quatro">
+        {
+          glossario.map((item) => (
+            <div class="termo">
+              <dt lang="de">{item.termo}</dt>
+              <dd class="traducao">{item.traducao[lang]}</dd>
+              <dd>{item.texto[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao mestre" id="mestre">
+    <div class="miolo">
+      <div class="retrato">
+        {
+          retrato ? (
+            <Image src={retrato} alt={t.mestreImagem} width={380} densities={[1, 2]} />
+          ) : (
+            <div class="moldura-vazia">{t.mestreImagem}</div>
+          )
+        }
+      </div>
+      <div class="texto">
+        <p class="rotulo">{t.quemEscreve}</p>
+        <h2 class="titulo-secao">{t.mestreTitulo}</h2>
+        <p class="destaque">{t.mestreTexto1}</p>
+        <p class="complemento">{t.mestreTexto2}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao video">
+    <div class="miolo">
+      <h2 class="titulo-secao">{t.video}</h2>
+      <ul class="redes">
+        {REDES.map((rede) => <li><a href={rede.url} rel="me noopener">{rede.nome}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import { rota, type Locale } from '../config';
+import { categorias, textos } from '../i18n/ui';
+import { dataPorExtenso, enderecoDe, romano, type Folio } from '../lib/folios';
+
+interface Props {
+  folio: Folio;
+  lang: Locale;
+}
+const { folio, lang } = Astro.props;
+const t = textos(lang);
+const destino = rota(lang, `folios/${enderecoDe(folio)}`);
+---
+
+<article class="cartao">
+  <div class="meta">
+    <span class="tipo">{t.folio} {romano(folio.data.folio)} · {categorias[lang][folio.data.categoria]}</span>
+    <time datetime={folio.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(folio.data.data, lang)}</time>
+  </div>
+  {folio.data.rascunho && <span class="selo-rascunho">{t.rascunho}</span>}
+  <h3><a href={destino}>{folio.data.titulo}</a></h3>
+  <p>{folio.data.resumo}</p>
+  <a class="ligacao" href={destino} aria-hidden="true" tabindex="-1">{t.lerFolio}</a>
+</article>

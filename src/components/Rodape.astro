@@ -1,0 +1,35 @@
+---
+import { LOCALES, rota, HTML_LANG, type Locale } from '../config';
+import { textos } from '../i18n/ui';
+import Letreiro from './Letreiro.astro';
+
+interface Props {
+  lang: Locale;
+  alternativas: Partial<Record<Locale, string>>;
+}
+const { lang, alternativas } = Astro.props;
+const t = textos(lang);
+---
+
+<footer class="rodape escuro">
+  <div class="miolo">
+    <div class="sobre">
+      <Letreiro como="div" />
+      <p>{t.aviso}</p>
+    </div>
+    <div class="linguas">
+      <div class="rotulo">{t.idioma}</div>
+      {
+        LOCALES.map((l) =>
+          l === lang ? (
+            <span>{textos(l).nomeDaLingua}</span>
+          ) : (
+            <a href={alternativas[l] ?? rota(l)} lang={HTML_LANG[l]} hreflang={HTML_LANG[l]}>
+              {textos(l).nomeDaLingua}
+            </a>
+          ),
+        )
+      }
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import brasao from '../assets/brasao.png';
+import { LOCALES, rota, type Locale } from '../config';
+import { textos } from '../i18n/ui';
+import Letreiro from './Letreiro.astro';
+
+interface Props {
+  lang: Locale;
+  /** Caminho desta página em cada língua, quando existe. */
+  alternativas: Partial<Record<Locale, string>>;
+  secao?: 'inicio' | 'folios';
+}
+const { lang, alternativas, secao } = Astro.props;
+const t = textos(lang);
+const siglas: Record<Locale, string> = { 'pt-br': 'PT-BR', en: 'EN' };
+---
+
+<header class="cabecalho escuro">
+  <div class="miolo">
+    <a class="marca" href={rota(lang)}>
+      <Image src={brasao} alt="" width={48} height={48} densities={[1, 2]} loading="eager" />
+      <Letreiro />
+    </a>
+    <nav aria-label={t.navegacao}>
+      <a href={rota(lang, 'folios')} aria-current={secao === 'folios' ? 'page' : undefined}>{t.nav.folios}</a>
+      <a href={`${rota(lang)}#glossario`}>{t.nav.glossario}</a>
+      <a href={`${rota(lang)}#mestre`}>{t.nav.sobre}</a>
+    </nav>
+    <div class="idiomas" role="group" aria-label={t.idioma}>
+      {
+        LOCALES.map((l) =>
+          l === lang ? (
+            <span aria-current="true">{siglas[l]}</span>
+          ) : (
+            <a href={alternativas[l] ?? rota(l)} lang={l === 'pt-br' ? 'pt-BR' : 'en'} hreflang={l === 'pt-br' ? 'pt-BR' : 'en'}>
+              {siglas[l]}
+            </a>
+          ),
+        )
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+---
+// Porta de entrada. No ar, as Redirect Rules da Cloudflare mandam a raiz de
+// cada domínio direto para a língua certa (ver README). Esta página é a
+// reserva: funciona também na URL de prévia, onde não há regra.
+import '@fontsource/jacquard-24';
+import '@fontsource-variable/eb-garamond';
+import '../styles/global.css';
+import Letreiro from '../components/Letreiro.astro';
+import { NOME_DO_SITE } from '../config';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{NOME_DO_SITE}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#1f1710" />
+    <script is:inline>
+      location.replace(location.hostname.endsWith('.com.br') ? '/pt-br/' : '/en/');
+    </script>
+  </head>
+  <body class="escuro">
+    <main class="centro">
+      <Letreiro como="h1" />
+      <div class="escolha">
+        <a class="botao" href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a>
+        <a class="botao" href="/en/" hreflang="en">English</a>
+      </div>
+    </main>
+  </body>
+</html>

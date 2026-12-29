@@ -1,0 +1,869 @@
+/* Das Fechtbuch — paleta do letreiro E: tinta, creme e laranja. */
+
+:root {
+  --tinta: #1f1710;
+  --tinta-linha: #4a3a2a;
+  --creme: #f6ebd0;
+  --creme-suave: #e9ddc2;
+  --ouro-claro: #f0d9a0;
+  --pergaminho: #f3ead6;
+  --pergaminho-claro: #fbf5e6;
+  --pergaminho-escuro: #e6d8b8;
+  --linha: #c9b78f;
+  --linha-clara: #d9c9a6;
+  --texto-suave: #3d3024;
+  --texto-fraco: #5c4b3a;
+  /* O laranja vivo só vai sobre fundo escuro; no pergaminho usa-se o queimado. */
+  --laranja: #e58a3c;
+  --laranja-queimado: #a34a0c;
+  --laranja-escuro: #7a3608;
+
+  --fonte-letreiro: 'Jacquard 24', 'Grenze Gotisch Variable', Georgia, serif;
+  --fonte-gotica: 'Grenze Gotisch Variable', Georgia, serif;
+  --fonte-texto: 'EB Garamond Variable', Georgia, serif;
+
+  --largura: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pergaminho);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--laranja-queimado);
+}
+
+a:hover {
+  color: var(--laranja-escuro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--laranja);
+  color: var(--tinta);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.pular:focus {
+  top: 1rem;
+  color: var(--tinta);
+}
+
+main {
+  flex: 1;
+}
+
+.miolo {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.rotulo {
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--laranja-queimado);
+}
+
+.titulo-secao {
+  font-family: var(--fonte-gotica);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 2.875rem);
+  line-height: 1.1;
+}
+
+.escuro {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.escuro a {
+  color: var(--ouro-claro);
+}
+
+.escuro a:hover {
+  color: var(--creme);
+}
+
+.escuro .rotulo {
+  color: var(--ouro-claro);
+}
+
+/* Letreiro E */
+
+.letreiro {
+  font-family: var(--fonte-letreiro);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--creme);
+  white-space: nowrap;
+}
+
+.letreiro em {
+  font-style: normal;
+  color: var(--laranja);
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+  border-bottom: 1px solid var(--tinta-linha);
+}
+
+.cabecalho .miolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 0.875rem;
+}
+
+.cabecalho .marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.cabecalho .marca img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.cabecalho .letreiro {
+  font-size: 2.625rem;
+}
+
+.cabecalho nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cabecalho nav a {
+  color: var(--creme);
+  text-decoration: none;
+  padding: 0.625rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.cabecalho nav a:hover,
+.cabecalho nav a[aria-current='page'] {
+  color: var(--creme);
+  border-bottom-color: var(--laranja);
+}
+
+.idiomas {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--creme);
+  font-size: 0.9375rem;
+  letter-spacing: 0.12em;
+}
+
+.idiomas > * {
+  padding: 0.625rem 0.875rem;
+  text-decoration: none;
+}
+
+.idiomas a {
+  color: var(--creme);
+}
+
+.idiomas [aria-current] {
+  background: var(--creme);
+  color: var(--tinta);
+}
+
+/* Topo da página inicial */
+
+.topo .miolo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 4rem;
+  padding-block: 4.5rem 5rem;
+}
+
+.topo .texto {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+}
+
+.topo h1 {
+  font-size: clamp(3.5rem, 10.4vw, 9.375rem);
+}
+
+.topo .abre {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.4;
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.topo .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding-top: 0.5rem;
+}
+
+.topo .brasao {
+  flex: 0 1 420px;
+  min-width: 240px;
+  margin: 0 auto;
+}
+
+.topo .brasao img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.botao {
+  display: inline-block;
+  background: var(--laranja);
+  color: var(--tinta);
+  border: 2px solid var(--laranja);
+  padding: 0.875rem 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.escuro a.botao,
+.escuro a.botao:hover {
+  color: var(--tinta);
+}
+
+.botao:hover {
+  background: var(--ouro-claro);
+  border-color: var(--ouro-claro);
+}
+
+.ligacao {
+  display: inline-block;
+  padding: 0.625rem 0;
+}
+
+/* Seções */
+
+.secao {
+  border-top: 1px solid var(--linha);
+}
+
+.secao .miolo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 4rem 4.5rem;
+}
+
+.secao.escuro {
+  border-top: 0;
+}
+
+.cabeca-secao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.grade-folios {
+  display: grid;
+  /* auto-fill: um fólio sozinho ocupa uma coluna, não a largura toda. */
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 1.75rem;
+}
+
+.cartao {
+  background: var(--pergaminho-claro);
+  border: 1px solid var(--linha-clara);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cartao .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+}
+
+.cartao .meta .tipo {
+  color: var(--laranja-queimado);
+}
+
+.cartao h3 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.cartao h3 a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.cartao h3 a:hover {
+  color: var(--laranja-escuro);
+  text-decoration: underline;
+}
+
+.cartao p {
+  color: var(--texto-suave);
+}
+
+.cartao .ligacao {
+  margin-top: auto;
+}
+
+.selo-rascunho {
+  align-self: flex-start;
+  background: var(--tinta);
+  color: var(--creme);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.125rem 0.5rem;
+}
+
+.grade-quatro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 2rem 2.5rem;
+}
+
+.trilha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 3px solid var(--laranja);
+  padding-top: 1rem;
+}
+
+.trilha h3 {
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.trilha p {
+  color: var(--texto-suave);
+}
+
+.termo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.termo dt {
+  font-family: var(--fonte-gotica);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--laranja);
+}
+
+.termo dd {
+  margin: 0;
+}
+
+.termo .traducao {
+  font-style: italic;
+  color: var(--ouro-claro);
+}
+
+dl.grade-quatro {
+  margin: 0;
+}
+
+.mestre .miolo {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 4rem;
+  padding-block: 4.5rem;
+}
+
+.mestre .retrato {
+  flex: 0 1 380px;
+  min-width: 240px;
+}
+
+.mestre .retrato img {
+  display: block;
+  width: 100%;
+}
+
+.mestre .texto {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.mestre .destaque {
+  font-size: 1.375rem;
+  text-wrap: pretty;
+}
+
+.mestre .complemento {
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.moldura-vazia {
+  aspect-ratio: 4 / 5;
+  background: var(--pergaminho-escuro);
+  border: 1px solid var(--linha);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: var(--texto-fraco);
+  font-size: 1.125rem;
+}
+
+.video .miolo {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding-block: 3.5rem;
+}
+
+.video h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.375rem);
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.redes a {
+  display: inline-block;
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  text-decoration: none;
+  padding: 0.75rem 1.375rem;
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.redes a:hover {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+/* Rodapé */
+
+.rodape {
+  color: var(--creme-suave);
+  font-size: 1.125rem;
+}
+
+.rodape .miolo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.75rem 4rem;
+  padding-block: 3rem;
+}
+
+.rodape .sobre {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.rodape .sobre p {
+  max-width: 32em;
+}
+
+.rodape .letreiro {
+  font-size: 2.75rem;
+}
+
+.rodape .linguas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rodape .linguas > :not(.rotulo) {
+  padding: 0.5rem 0;
+}
+
+.rodape .rotulo {
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  color: #d8c9a8;
+}
+
+/* Listagem de fólios */
+
+.pagina-topo .miolo {
+  padding-block: 3.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pagina-topo h1 {
+  font-family: var(--fonte-gotica);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  line-height: 1.02;
+}
+
+.lista .miolo {
+  padding-block: 2.5rem 4.5rem;
+}
+
+/* Página de fólio */
+
+.folio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 4.5rem;
+  padding-block: 3.5rem 4.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.6;
+}
+
+.folio article {
+  flex: 999 1 560px;
+  min-width: 0;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.folio h1 {
+  font-family: var(--fonte-gotica);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.folio .resumo {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.4;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.folio .ilustracao img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--linha);
+}
+
+.conteudo > * + * {
+  margin-top: 1.25rem;
+}
+
+.conteudo p {
+  text-wrap: pretty;
+}
+
+.conteudo h2 {
+  font-family: var(--fonte-gotica);
+  font-weight: 600;
+  font-size: 2.375rem;
+  line-height: 1.1;
+  margin-top: 2.5rem;
+  clear: both;
+}
+
+.conteudo h3 {
+  font-size: 1.625rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+.conteudo blockquote {
+  margin-inline: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--pergaminho-claro);
+  border: 1px dashed var(--laranja-queimado);
+  color: var(--texto-suave);
+}
+
+.conteudo ul,
+.conteudo ol {
+  padding-left: 1.5rem;
+}
+
+.conteudo img {
+  display: block;
+  border: 1px solid var(--linha);
+}
+
+/* Lista de termos: use <dl> no Markdown (ver README). */
+.conteudo dl {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  margin-block: 1.5rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.conteudo dt,
+.conteudo dd {
+  margin: 0;
+  padding: 1.125rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.conteudo dt {
+  padding-right: 1.75rem;
+  font-family: var(--fonte-gotica);
+  font-size: 2.125rem;
+  line-height: 1.1;
+  color: var(--laranja-queimado);
+}
+
+.conteudo dt small {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--fonte-texto);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--texto-fraco);
+}
+
+@media (max-width: 560px) {
+  .conteudo dl {
+    grid-template-columns: 1fr;
+  }
+
+  .conteudo dd {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* Capitular: letra gótica por padrão, imagem quando o fólio tem uma. */
+
+.conteudo .capitular {
+  float: left;
+  padding: 0.375rem 0.75rem 0 0;
+  font-family: var(--fonte-gotica);
+  font-weight: 700;
+  font-size: 5.75rem;
+  line-height: 0.82;
+  text-transform: uppercase;
+  color: var(--laranja-queimado);
+}
+
+.conteudo.com-imagem .capitular {
+  width: 7.75rem;
+  height: 7.75rem;
+  margin: 0.375rem 1.125rem 0.25rem 0;
+  padding: 0;
+  background: var(--capitular) center / contain no-repeat;
+  /* A letra continua no texto, só fica invisível sob a imagem. */
+  color: transparent;
+  font-size: 1rem;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .conteudo.com-imagem .capitular {
+    width: 5.75rem;
+    height: 5.75rem;
+  }
+}
+
+.outros-folios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+}
+
+.folio aside {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  font-size: 1.1875rem;
+}
+
+.folio aside .bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  border-top: 3px solid var(--laranja);
+  padding-top: 1rem;
+}
+
+.folio aside .rotulo {
+  font-size: 0.9375rem;
+  letter-spacing: 0.16em;
+  color: var(--texto-fraco);
+}
+
+.folio aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.folio aside .indice a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+.folio aside .fontes li {
+  padding: 0.3125rem 0;
+}
+
+.folio aside .outra-lingua {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.folio aside .outra-lingua .chamada {
+  font-family: var(--fonte-gotica);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+/* Página de erro e porta de entrada */
+
+.centro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+.centro .letreiro {
+  font-size: clamp(3rem, 12vw, 6rem);
+}
+
+.centro h1 {
+  font-family: var(--fonte-gotica);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.centro .escolha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.conteudo code {
+  font-size: 0.82em;
+  background: var(--pergaminho-escuro);
+  padding: 0.1em 0.35em;
+}
