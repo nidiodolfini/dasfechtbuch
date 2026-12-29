@@ -6,11 +6,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
-  // Quando quiser colocar no ar nos domínios, descomente o bloco abaixo
-  // (ou adicione os domínios pelo painel, em Settings > Domains & Routes).
-  // "routes": [
-  //   { "pattern": "dasfechtbuch.com.br", "custom_domain": true },
-  //   { "pattern": "dasfechtbuch.com", "custom_domain": true }
-  // ]
+  },
+  "routes": [
+    { "pattern": "dasfechtbuch.com.br", "custom_domain": true },
+    { "pattern": "dasfechtbuch.com", "custom_domain": true }
+  ]
 }
