@@ -8,6 +8,8 @@ import { rehypeCapitular } from './src/plugins/rehype-capitular.mjs';
 export default defineConfig({
   site: 'https://dasfechtbuch.com',
   trailingSlash: 'always',
+  // O padrão do Astro 7 ('jsx') apaga o espaço entre elementos em linha; os modelos contam com ele.
+  compressHTML: true,
   markdown: {
     processor: unified({ rehypePlugins: [rehypeCapitular] }),
   },

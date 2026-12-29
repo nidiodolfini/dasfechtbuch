@@ -18,7 +18,7 @@
     "@fontsource-variable/eb-garamond": "^6.0.1",
     "@fontsource-variable/grenze-gotisch": "^6.0.1",
     "@fontsource/jacquard-24": "^6.0.0",
-    "astro": "^6.4.8"
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"
